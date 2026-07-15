@@ -7,7 +7,7 @@
 background-image: url(./images_ex3/images/bg3-8907ec01.jpg);
 height: 100vh;
 width: 100%;
-display: inline-block;
+display: block;
 background-size: cover;
 }
 .section1 .title ,
@@ -18,20 +18,21 @@ background-size: cover;
     font-weight: 400;
     font-size: large;
 }
-.box {
+.FirstCard {
     width: 300px;
+    height: 300px;
     margin: 100px auto;
     position: relative;
     overflow: hidden;
 }
-.box img {
+.FirstCard img {
     width: 100%;
     height: 100%;
     display: block;
     transition-duration: 4s;
     transition-delay: 2s;
 }
-.box .layout {
+.FirstCard .layout {
 background-color: rgba(113, 100, 255, 0.811);
     position: absolute;
     top: 0;
@@ -44,127 +45,106 @@ background-color: rgba(113, 100, 255, 0.811);
     transition-duration: 2s;
     overflow: hidden;
 }
-.box .layout h2 {
+.FirstCard .layout h2 {
     background-color: rgb(133, 15, 201);
     padding:10px 0px;
     margin-bottom: 30px;
 }
-.box:hover .layout {
+.FirstCard:hover .layout {
 opacity: 1;
 transform: rotate(360deg);
 }
-.box:hover img {
+.FirstCard:hover img {
     transform: scale(1.2);
 }
-.box .layout h2 ,
-.box .layout p {
+.FirstCard .layout h2 ,
+.FirstCard .layout p {
     transform: translateX(100%);
-
+    transition-duration: 2s;
 }
-.box .layout h2 {
+.FirstCard .layout h2 {
     transition-delay: 4s;
 }
-.box .layout p {
+.FirstCard .layout p {
     transition-delay: 5s;
     padding: 0px 20px;
 }
-.box:hover .layout h2 {
+.FirstCard:hover .layout h2 {
     transition-delay: 4s;
 }
-.box:hover .layout p {
+.FirstCard:hover .layout p {
     transition-delay: 5s;
 }
-.box:hover .layout h2 ,
-.box:hover .layout p {
+.FirstCard:hover .layout h2 ,
+.FirstCard:hover .layout p {
     transform: translateX(0%);
-    transition-duration: 2s;
 
 }
 /* section1 ends */
 /* section2 begin here */
+
+.section2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 .section2 .box2 {
-    width: 250px;
-    height: 350px;
-    margin: 100px auto;
-    position: relative;
-    overflow: hidden;
+width: 300px;
+position: relative;
+
+}
+.section2 .box2 .front {
+    backface-visibility: hidden;
     transition-duration: 2s;
 }
-.section2 .box2 .img1 img { /* the front of the first */
-    display:block;
+.section2 .box2:hover .front {
+    transform: rotatey(180deg);
+} 
+
+.section2 .box2 .front img {
     width: 100%;
-    height: 100%;
-    position: absolute;
-    transition-duration: 2s;
 }
-.section2 .box2 .back { /* the back of the second */
-    display:block;
+.section2 .box2 .back {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     background-color: white;
-    position: absolute;   
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
     transition-duration: 2s;
-    transform: rotatey(180deg);
+    text-align: center;
+    color: turquoise;
 }
-.section2 .box2 .back .layout {
-width: 0%;
-height: 0%;
-position: absolute;
-j
-transform: translatex(-50%);
-transform: translatey(-50%);
-background-color: #697888;
-transition-duration: 2s;
-transition-delay: 2s;
-border-radius: 30px;
+.section2 .box2:hover .back {
+    transform: rotateY(0deg);
 }
-.section2 .box2 .back .text {
-    opacity: 0;
-    transition-delay: 4s;
+.section2 .box2 .back .content h2 {
+    background-color: #2a3f55;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+.section2 .box2 .back .content p {
+    padding: 0 10px;
+    margin-bottom: 20px;
+}
+.section2 .box2 .back .content h3 {
+    margin-bottom: 10px;
+    color:#0f0;
+}
+.section2 .box2 .back .content .skills{
+display: flex;
+flex-wrap: wrap;
+}
+.section2 .box2 .back .content .skills .skill {
+    flex-basis: 50%;
+    margin-bottom: 20px;
+}
+.section2 .box2 .back .content .skills .skill .item {
+    background-color: #0f0;
     color: white;
-}
-.section2 .box2 .back .text h2 {
-    transition-delay: 4s;  
-    transition-duration: 1s;
-    background-color: #697888;
-    transform: translatex(100%);
-    transform: translatey(100%);
-    opacity: 0;
-}
-.section2 .box2 .back .text p {
-    transition-delay: 5s;  
-    transition-duration: 1s;
-    transform: translatex(100%);
-    transform: translatey(100%);
-    opacity: 0;
-}
-
-.section2 .box2:hover {
-    transform: rotatey(180deg);
-}
-.section2 .box2:hover .img1 img {
-transform: rotatey(180deg);
-}
-.section2 .box2:hover .back .img2 {
-    transform: rotatey(0deg);
-}
-.section2 .box2:hover .back .layout {
-width: 100%;
-height: 100%;
-top: 0;
-left: 0;
-border-radius: 0px;
-}
-.section2 .box2:hover .back .text {
-    opacity: 1;
-}
-.section2 .box2:hover .back .text h2 {
-    opacity: 1;
-    transform: translateX(-100%);
-    transform: translateY(-100%);
-}
-.section2 .box2:hover .back .text p {
-    opacity: 1;
-    transform: translateX(-100%);
-    transform: translateY(-100%);
+    padding: 10px 20px;
+    width: fit-content;
+    margin: auto;
 }
